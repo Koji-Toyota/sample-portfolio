@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Koji Toyota - AI Developer & Machine Learning Engineer のポートフォリオ">
+  <title>Koji Toyota | AI Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ナビゲーション -->
+  <nav class="nav" id="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__logo" aria-label="ホームへ戻る">Koji Toyota</a>
+      <button class="nav__hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav__hamburger-line"></span>
+        <span class="nav__hamburger-line"></span>
+        <span class="nav__hamburger-line"></span>
+      </button>
+      <ul class="nav__menu" id="nav-menu" role="list">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#works" class="nav__link">Works</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero セクション -->
+    <section class="hero" id="hero" aria-label="ヒーローセクション">
+      <div class="hero__inner container">
+        <div class="hero__content">
+          <p class="hero__label">AI Developer &amp; Machine Learning Engineer</p>
+          <h1 class="hero__title">AIの力で、<br>課題を解決する</h1>
+          <p class="hero__description">
+            機械学習・生成AIを活用したプロダクト開発のポートフォリオ。<br>
+            実用的なAIソリューションで、ビジネス課題に向き合います。
+          </p>
+          <div class="hero__cta">
+            <a href="#works" class="btn btn--primary">実績を見る</a>
+            <a href="#contact" class="btn btn--secondary">お問い合わせ</a>
+          </div>
+        </div>
+        <div class="hero__image">
+          <img src="images/sample01.png" alt="AI開発イメージ" class="hero__img">
+        </div>
+      </div>
+    </section>
+
+    <!-- About セクション -->
+    <section class="section" id="about" aria-label="自己紹介">
+      <div class="container">
+        <div class="section__header fade-in">
+          <div class="section-divider" aria-hidden="true"></div>
+          <h2 class="section__title">About</h2>
+        </div>
+        <div class="about__content fade-in">
+          <p class="about__text">
+            機械学習・深層学習を専門とするAIエンジニアです。PyTorchやTensorFlowを用いたモデル開発から、LangChainやOpenAI APIを活用した生成AIアプリケーションの構築まで、幅広いAI開発に携わっています。
+          </p>
+          <p class="about__text">
+            製造業の品質検査自動化、小売業の需要予測、社内業務効率化など、実業務に根ざした課題解決を得意としています。技術の力を通じて、人々の仕事をより豊かにすることを目指しています。
+          </p>
+          <div class="about__skills">
+            <h3 class="about__skills-title">主要スキル</h3>
+            <div class="about__badges" role="list">
+              <span class="badge" role="listitem">Python</span>
+              <span class="badge" role="listitem">PyTorch</span>
+              <span class="badge" role="listitem">TensorFlow</span>
+              <span class="badge" role="listitem">LangChain</span>
+              <span class="badge" role="listitem">OpenAI API</span>
+              <span class="badge" role="listitem">AWS</span>
+              <span class="badge" role="listitem">Docker</span>
+              <span class="badge" role="listitem">Git</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works セクション -->
+    <section class="section section--warm" id="works" aria-label="実績・制作物">
+      <div class="container">
+        <div class="section__header fade-in">
+          <div class="section-divider" aria-hidden="true"></div>
+          <h2 class="section__title">Works</h2>
+          <p class="section__subtitle">AIを活用した開発実績</p>
+        </div>
+        <div class="works__grid" id="works-grid" role="list">
+          <!-- JS で動的生成 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills セクション -->
+    <section class="section" id="skills" aria-label="スキル">
+      <div class="container">
+        <div class="section__header fade-in">
+          <div class="section-divider" aria-hidden="true"></div>
+          <h2 class="section__title">Skills</h2>
+          <p class="section__subtitle">技術スタック</p>
+        </div>
+
+        <div class="skills__layout">
+          <!-- 言語・フレームワーク -->
+          <div class="skills__column fade-in">
+            <h3 class="skills__group-title">言語・フレームワーク</h3>
+            <ul class="skills__progress-list" role="list">
+              <li class="skills__progress-item">
+                <div class="skills__progress-header">
+                  <span class="skills__label">Python</span>
+                  <span class="skills__percent">95%</span>
+                </div>
+                <div class="skills__bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="Python 95%">
+                  <div class="skills__bar-fill" data-width="95"></div>
+                </div>
+              </li>
+              <li class="skills__progress-item">
+                <div class="skills__progress-header">
+                  <span class="skills__label">PyTorch</span>
+                  <span class="skills__percent">85%</span>
+                </div>
+                <div class="skills__bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="PyTorch 85%">
+                  <div class="skills__bar-fill" data-width="85"></div>
+                </div>
+              </li>
+              <li class="skills__progress-item">
+                <div class="skills__progress-header">
+                  <span class="skills__label">TensorFlow</span>
+                  <span class="skills__percent">75%</span>
+                </div>
+                <div class="skills__bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="TensorFlow 75%">
+                  <div class="skills__bar-fill" data-width="75"></div>
+                </div>
+              </li>
+              <li class="skills__progress-item">
+                <div class="skills__progress-header">
+                  <span class="skills__label">JavaScript</span>
+                  <span class="skills__percent">70%</span>
+                </div>
+                <div class="skills__bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript 70%">
+                  <div class="skills__bar-fill" data-width="70"></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- AI/ML -->
+          <div class="skills__column fade-in">
+            <h3 class="skills__group-title">AI / ML</h3>
+            <div class="skills__badges" role="list">
+              <span class="badge" role="listitem">LangChain</span>
+              <span class="badge" role="listitem">OpenAI API</span>
+              <span class="badge" role="listitem">HuggingFace</span>
+              <span class="badge" role="listitem">Scikit-learn</span>
+              <span class="badge" role="listitem">LightGBM</span>
+              <span class="badge" role="listitem">OpenCV</span>
+              <span class="badge" role="listitem">Whisper</span>
+              <span class="badge" role="listitem">Prophet</span>
+            </div>
+
+            <h3 class="skills__group-title skills__group-title--mt">インフラ・ツール</h3>
+            <div class="skills__badges" role="list">
+              <span class="badge" role="listitem">AWS</span>
+              <span class="badge" role="listitem">Docker</span>
+              <span class="badge" role="listitem">Git</span>
+              <span class="badge" role="listitem">FastAPI</span>
+              <span class="badge" role="listitem">Streamlit</span>
+              <span class="badge" role="listitem">Pinecone</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact セクション -->
+    <section class="section section--warm" id="contact" aria-label="お問い合わせ">
+      <div class="container">
+        <div class="section__header fade-in">
+          <div class="section-divider" aria-hidden="true"></div>
+          <h2 class="section__title">Contact</h2>
+          <p class="section__subtitle">プロジェクトのご依頼・お問い合わせはこちら</p>
+        </div>
+        <div class="contact__inner fade-in">
+          <p class="contact__text">
+            AIプロダクト開発のご相談、機械学習モデルの構築、生成AI活用のコンサルティングなど、お気軽にお問い合わせください。
+          </p>
+          <ul class="contact__list" role="list">
+            <li class="contact__item">
+              <span class="contact__icon" aria-hidden="true">✉</span>
+              <a href="mailto:koji@bakuhin.jp" class="contact__link">koji@bakuhin.jp</a>
+            </li>
+            <li class="contact__item">
+              <span class="contact__icon" aria-hidden="true">◈</span>
+              <a href="https://github.com/Koji-Toyota" class="contact__link" target="_blank" rel="noopener noreferrer">github.com/Koji-Toyota</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p class="footer__copy">&copy; 2024 Koji Toyota. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- モーダル -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal__overlay" id="modal-overlay" aria-label="モーダルを閉じる"></div>
+    <div class="modal__content">
+      <button class="modal__close" id="modal-close" aria-label="閉じる">&times;</button>
+      <div class="modal__image-wrap">
+        <img src="" alt="" class="modal__image" id="modal-image">
+      </div>
+      <div class="modal__body">
+        <span class="badge modal__category" id="modal-category"></span>
+        <h2 class="modal__title" id="modal-title"></h2>
+        <p class="modal__detail" id="modal-detail"></p>
+        <div class="modal__tech" id="modal-tech" role="list" aria-label="使用技術"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
