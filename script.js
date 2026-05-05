@@ -65,6 +65,7 @@ const works = [
    Navigation: Scroll shadow (rAF throttled)
    ============================================================ */
 const nav = document.getElementById('nav');
+if (!nav) throw new Error('[Portfolio] #nav が見つかりません');
 let rafPending = false;
 
 /** スクロール位置に応じてナビ shadow を切り替える */
@@ -103,6 +104,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
    ============================================================ */
 const hamburger = document.getElementById('hamburger');
 const navMenu = document.getElementById('nav-menu');
+if (!hamburger || !navMenu) throw new Error('[Portfolio] #hamburger または #nav-menu が見つかりません');
 
 function openMenu() {
   hamburger.classList.add('is-open');
@@ -158,6 +160,10 @@ function createWorkCard(work) {
   img.alt = `${work.title}のスクリーンショット`;
   img.loading = 'lazy';
   img.decoding = 'async';
+  img.onerror = () => {
+    img.alt = '画像を読み込めませんでした';
+    img.removeAttribute('src');
+  };
 
   const body = document.createElement('div');
   body.className = 'work-card__body';
@@ -199,6 +205,7 @@ function renderWorks(workList, container) {
 }
 
 const worksGrid = document.getElementById('works-grid');
+if (!worksGrid) throw new Error('[Portfolio] #works-grid が見つかりません');
 renderWorks(works, worksGrid);
 
 /* ============================================================
@@ -216,8 +223,8 @@ const fadeObserver = new IntersectionObserver(
   { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
 );
 
+// .work-card は .fade-in クラスを持つため、.fade-in のみを observe すれば十分
 document.querySelectorAll('.fade-in').forEach((el) => fadeObserver.observe(el));
-document.querySelectorAll('.work-card').forEach((el) => fadeObserver.observe(el));
 
 /* ============================================================
    Skills: Progress bar animation
@@ -229,6 +236,8 @@ const barObserver = new IntersectionObserver(
         const fill = entry.target.querySelector('.skills__bar-fill');
         if (fill) {
           const raw = fill.getAttribute('data-width');
+          // data-width 属性が存在しない場合は何もしない
+          if (raw === null) return;
           const width = parseInt(raw, 10);
           // 0〜100 の範囲外は無視する
           if (!Number.isNaN(width) && width >= 0 && width <= 100) {
@@ -256,6 +265,14 @@ const modalTitle = document.getElementById('modal-title');
 const modalDetail = document.getElementById('modal-detail');
 const modalTech = document.getElementById('modal-tech');
 
+if (
+  !modal || !modalOverlay || !modalClose ||
+  !modalImage || !modalCategory || !modalTitle ||
+  !modalDetail || !modalTech
+) {
+  throw new Error('[Portfolio] モーダル関連の要素が見つかりません');
+}
+
 /** @type {Element|null} */
 let previouslyFocused = null;
 
@@ -264,6 +281,10 @@ let previouslyFocused = null;
  * @param {Work} work
  */
 function populateModal(work) {
+  modalImage.onerror = () => {
+    modalImage.alt = '画像を読み込めませんでした';
+    modalImage.removeAttribute('src');
+  };
   modalImage.src = work.image;
   modalImage.alt = `${work.title}のスクリーンショット`;
   modalCategory.textContent = work.category;
@@ -306,6 +327,13 @@ function closeModal() {
 
 modalClose.addEventListener('click', closeModal);
 modalOverlay.addEventListener('click', closeModal);
+// role="button" に tabindex="0" を付与しているため、キーボード操作でも閉じられるようにする
+modalOverlay.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    closeModal();
+  }
+});
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && modal.classList.contains('is-open')) {
