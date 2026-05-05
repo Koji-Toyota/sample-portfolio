@@ -417,7 +417,16 @@ h3 {
   border-radius: var(--radius-card);
   overflow: hidden;
   cursor: pointer;
-  transition: transform var(--transition), box-shadow var(--transition);
+  will-change: transform;
+  /* フェードイン初期状態 */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow var(--transition);
+}
+
+.work-card.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .work-card:hover {
@@ -722,22 +731,6 @@ h3 {
 .fade-in.visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* Works cards stagger */
-.work-card {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow var(--transition);
-}
-
-.work-card.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.work-card:hover {
-  transform: translateY(-4px);
 }
 
 /* ============================================================

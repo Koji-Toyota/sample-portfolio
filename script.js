@@ -1,8 +1,23 @@
 'use strict';
 
 /* ============================================================
+   Types (JSDoc)
+   ============================================================ */
+/**
+ * @typedef {Object} Work
+ * @property {number}   id
+ * @property {string}   title
+ * @property {string}   category
+ * @property {string}   description
+ * @property {string}   detail
+ * @property {string[]} tech
+ * @property {string}   image
+ */
+
+/* ============================================================
    Works Data
    ============================================================ */
+/** @type {Work[]} */
 const works = [
   {
     id: 1,
@@ -47,15 +62,22 @@ const works = [
 ];
 
 /* ============================================================
-   Navigation: Scroll shadow
+   Navigation: Scroll shadow (rAF throttled)
    ============================================================ */
 const nav = document.getElementById('nav');
+let rafPending = false;
 
+/** スクロール位置に応じてナビ shadow を切り替える */
+function updateNavShadow() {
+  nav.classList.toggle('nav-scrolled', window.scrollY > 8);
+  rafPending = false;
+}
+
+/** requestAnimationFrame でスロットルしてスクロールイベントを間引く */
 function handleNavScroll() {
-  if (window.scrollY > 8) {
-    nav.classList.add('nav-scrolled');
-  } else {
-    nav.classList.remove('nav-scrolled');
+  if (!rafPending) {
+    rafPending = true;
+    requestAnimationFrame(updateNavShadow);
   }
 }
 
@@ -72,8 +94,6 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     const navHeight = nav.getBoundingClientRect().height;
     const targetTop = target.getBoundingClientRect().top + window.scrollY - navHeight;
     window.scrollTo({ top: targetTop, behavior: 'smooth' });
-
-    // モバイルメニューが開いていれば閉じる
     closeMenu();
   });
 });
@@ -97,8 +117,7 @@ function closeMenu() {
 }
 
 hamburger.addEventListener('click', () => {
-  const isOpen = hamburger.classList.contains('is-open');
-  if (isOpen) {
+  if (hamburger.classList.contains('is-open')) {
     closeMenu();
   } else {
     openMenu();
@@ -106,33 +125,68 @@ hamburger.addEventListener('click', () => {
 });
 
 /* ============================================================
-   Works: Render cards
+   Works: XSS-safe DOM helpers
    ============================================================ */
-const worksGrid = document.getElementById('works-grid');
+/**
+ * textContent でバッジ要素を生成する（innerHTML を使わない）
+ * @param {string} text
+ * @param {string} [extraClass]
+ * @returns {HTMLSpanElement}
+ */
+function createBadge(text, extraClass) {
+  const span = document.createElement('span');
+  span.className = extraClass ? `badge ${extraClass}` : 'badge';
+  span.textContent = text;
+  return span;
+}
 
-function renderWorks() {
-  works.forEach((work, index) => {
-    const card = document.createElement('article');
-    card.className = 'work-card fade-in';
-    card.setAttribute('role', 'listitem');
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-label', `${work.title} - 詳細を見る`);
+/**
+ * innerHTML を使わず DOM API のみでカードを生成する（XSS対策）
+ * @param {Work} work
+ * @returns {HTMLElement}
+ */
+function createWorkCard(work) {
+  const article = document.createElement('article');
+  article.className = 'work-card fade-in';
+  article.setAttribute('role', 'listitem');
+  article.setAttribute('tabindex', '0');
+  article.setAttribute('aria-label', `${work.title} - 詳細を見る`);
+
+  const img = document.createElement('img');
+  img.className = 'work-card__image';
+  img.src = work.image;
+  img.alt = `${work.title}のスクリーンショット`;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+
+  const body = document.createElement('div');
+  body.className = 'work-card__body';
+
+  const badge = createBadge(work.category, 'work-card__category');
+
+  const title = document.createElement('h3');
+  title.className = 'work-card__title';
+  title.textContent = work.title;
+
+  const desc = document.createElement('p');
+  desc.className = 'work-card__description';
+  desc.textContent = work.description;
+
+  body.append(badge, title, desc);
+  article.append(img, body);
+
+  return article;
+}
+
+/**
+ * カード一覧をグリッドコンテナに描画する
+ * @param {Work[]} workList
+ * @param {HTMLElement} container
+ */
+function renderWorks(workList, container) {
+  workList.forEach((work, index) => {
+    const card = createWorkCard(work);
     card.style.transitionDelay = `${index * 0.1}s`;
-
-    card.innerHTML = `
-      <img
-        class="work-card__image"
-        src="${work.image}"
-        alt="${work.title}のスクリーンショット"
-        loading="lazy"
-      >
-      <div class="work-card__body">
-        <span class="badge work-card__category">${work.category}</span>
-        <h3 class="work-card__title">${work.title}</h3>
-        <p class="work-card__description">${work.description}</p>
-      </div>
-    `;
-
     card.addEventListener('click', () => openModal(work));
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -140,12 +194,12 @@ function renderWorks() {
         openModal(work);
       }
     });
-
-    worksGrid.appendChild(card);
+    container.appendChild(card);
   });
 }
 
-renderWorks();
+const worksGrid = document.getElementById('works-grid');
+renderWorks(works, worksGrid);
 
 /* ============================================================
    IntersectionObserver: Fade-in
@@ -159,21 +213,11 @@ const fadeObserver = new IntersectionObserver(
       }
     });
   },
-  {
-    threshold: 0.12,
-    rootMargin: '0px 0px -40px 0px',
-  }
+  { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
 );
 
-// 静的な .fade-in 要素
-document.querySelectorAll('.fade-in').forEach((el) => {
-  fadeObserver.observe(el);
-});
-
-// Works カードは renderWorks() 後に登録
-document.querySelectorAll('.work-card').forEach((el) => {
-  fadeObserver.observe(el);
-});
+document.querySelectorAll('.fade-in').forEach((el) => fadeObserver.observe(el));
+document.querySelectorAll('.work-card').forEach((el) => fadeObserver.observe(el));
 
 /* ============================================================
    Skills: Progress bar animation
@@ -184,8 +228,12 @@ const barObserver = new IntersectionObserver(
       if (entry.isIntersecting) {
         const fill = entry.target.querySelector('.skills__bar-fill');
         if (fill) {
-          const width = fill.getAttribute('data-width');
-          fill.style.width = width + '%';
+          const raw = fill.getAttribute('data-width');
+          const width = parseInt(raw, 10);
+          // 0〜100 の範囲外は無視する
+          if (!Number.isNaN(width) && width >= 0 && width <= 100) {
+            fill.style.width = `${width}%`;
+          }
         }
         barObserver.unobserve(entry.target);
       }
@@ -194,9 +242,7 @@ const barObserver = new IntersectionObserver(
   { threshold: 0.5 }
 );
 
-document.querySelectorAll('.skills__bar').forEach((bar) => {
-  barObserver.observe(bar);
-});
+document.querySelectorAll('.skills__bar').forEach((bar) => barObserver.observe(bar));
 
 /* ============================================================
    Modal
@@ -210,41 +256,48 @@ const modalTitle = document.getElementById('modal-title');
 const modalDetail = document.getElementById('modal-detail');
 const modalTech = document.getElementById('modal-tech');
 
+/** @type {Element|null} */
 let previouslyFocused = null;
 
-function openModal(work) {
-  // コンテンツをセット
+/**
+ * モーダルの各要素に work データをセットする（XSS-safe）
+ * @param {Work} work
+ */
+function populateModal(work) {
   modalImage.src = work.image;
   modalImage.alt = `${work.title}のスクリーンショット`;
   modalCategory.textContent = work.category;
   modalTitle.textContent = work.title;
   modalDetail.textContent = work.detail;
 
-  // テック badges
-  modalTech.innerHTML = '';
+  while (modalTech.firstChild) {
+    modalTech.removeChild(modalTech.firstChild);
+  }
   work.tech.forEach((tech) => {
-    const span = document.createElement('span');
-    span.className = 'badge';
+    const span = createBadge(tech);
     span.setAttribute('role', 'listitem');
-    span.textContent = tech;
     modalTech.appendChild(span);
   });
+}
 
-  // 表示
+/**
+ * モーダルを開きフォーカスを移す
+ * @param {Work} work
+ */
+function openModal(work) {
+  populateModal(work);
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
-
-  // フォーカス管理
   previouslyFocused = document.activeElement;
   modalClose.focus();
 }
 
+/** モーダルを閉じ元のフォーカスを復元する */
 function closeModal() {
   modal.classList.remove('is-open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
-
   if (previouslyFocused) {
     previouslyFocused.focus();
     previouslyFocused = null;
@@ -254,14 +307,12 @@ function closeModal() {
 modalClose.addEventListener('click', closeModal);
 modalOverlay.addEventListener('click', closeModal);
 
-// ESC キーで閉じる
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && modal.classList.contains('is-open')) {
     closeModal();
   }
 });
 
-// モーダル内フォーカストラップ
 modal.addEventListener('keydown', (e) => {
   if (e.key !== 'Tab') return;
   const focusable = modal.querySelectorAll(
@@ -269,7 +320,6 @@ modal.addEventListener('keydown', (e) => {
   );
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
-
   if (e.shiftKey) {
     if (document.activeElement === first) {
       e.preventDefault();
