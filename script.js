@@ -89,7 +89,9 @@ window.addEventListener('scroll', handleNavScroll, { passive: true });
    ============================================================ */
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', (e) => {
-    const target = document.querySelector(anchor.getAttribute('href'));
+    const href = anchor.getAttribute('href');
+    if (!href?.startsWith('#')) return;
+    const target = document.querySelector(href);
     if (!target) return;
     e.preventDefault();
     const navHeight = nav.getBoundingClientRect().height;

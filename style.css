@@ -417,7 +417,6 @@ h3 {
   border-radius: var(--radius-card);
   overflow: hidden;
   cursor: pointer;
-  will-change: transform;
   /* フェードイン初期状態 */
   opacity: 0;
   transform: translateY(20px);
@@ -432,6 +431,7 @@ h3 {
 .work-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-sm);
+  will-change: transform;
 }
 
 .work-card:focus-visible {
@@ -617,7 +617,7 @@ h3 {
 
 .modal.is-open {
   opacity: 1;
-  pointer-events: all;
+  pointer-events: auto;
 }
 
 .modal__overlay {
@@ -816,5 +816,21 @@ h3 {
   .modal__content {
     padding: var(--space-lg);
     margin: var(--space-sm);
+  }
+}
+
+/* ============================================================
+   Accessibility: Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
